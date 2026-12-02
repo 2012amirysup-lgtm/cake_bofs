@@ -1,0 +1,2562 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Bon Safi — торты на заказ в Кушнаренково и Уфе. Авторские десерты, капкейки, свадебные торты. Доставка по Кушнаренковскому району.">
+    <meta name="keywords" content="торты на заказ Кушнаренково, Bon Safi, кондитерская, десерты, капкейки, свадебные торты">
+    <title>Bon Safi — Торты на заказ в Кушнаренково</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800&family=Montserrat:wght@300;400;500;600;700&family=Great+Vibes&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+        :root {
+            --color-primary: #d4a574;
+            --color-primary-dark: #b8895a;
+            --color-primary-light: #e8c9a0;
+            --color-secondary: #f4e4d4;
+            --color-accent: #c97b84;
+            --color-accent-dark: #a85f68;
+            --color-text: #3d2817;
+            --color-text-light: #6b5344;
+            --color-bg: #fdf8f3;
+            --color-bg-alt: #fff5eb;
+            --color-white: #ffffff;
+            --color-gold: #d4af37;
+            --color-rose: #f8d7da;
+            --color-cream: #fff8e7;
+            --shadow-sm: 0 2px 8px rgba(61, 40, 23, 0.08);
+            --shadow-md: 0 4px 16px rgba(61, 40, 23, 0.12);
+            --shadow-lg: 0 8px 32px rgba(61, 40, 23, 0.16);
+            --shadow-xl: 0 16px 48px rgba(61, 40, 23, 0.2);
+            --transition-fast: 0.2s ease;
+            --transition-base: 0.3s ease;
+            --transition-slow: 0.5s ease;
+            --border-radius-sm: 8px;
+            --border-radius-md: 16px;
+            --border-radius-lg: 24px;
+            --border-radius-xl: 40px;
+            --font-heading: 'Playfair Display', serif;
+            --font-body: 'Montserrat', sans-serif;
+            --font-script: 'Great Vibes', cursive;
+        }
+
+        html { scroll-behavior: smooth; font-size: 16px; }
+
+        body {
+            font-family: var(--font-body);
+            color: var(--color-text);
+            background-color: var(--color-bg);
+            line-height: 1.6;
+            overflow-x: hidden;
+            min-height: 100vh;
+        }
+
+        img { max-width: 100%; height: auto; display: block; }
+        a { text-decoration: none; color: inherit; transition: color var(--transition-fast); }
+        button { font-family: inherit; cursor: pointer; border: none; background: none; transition: all var(--transition-base); }
+        ul, ol { list-style: none; }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: var(--font-heading);
+            font-weight: 600;
+            line-height: 1.2;
+            color: var(--color-text);
+        }
+
+        .container { max-width: 1280px; margin: 0 auto; padding: 0 20px; }
+        .section { padding: 100px 0; position: relative; }
+
+        .section-title { text-align: center; margin-bottom: 60px; position: relative; }
+        .section-title h2 { font-size: clamp(2rem, 4vw, 3rem); margin-bottom: 16px; }
+        .section-title .subtitle {
+            font-family: var(--font-script);
+            font-size: clamp(1.5rem, 3vw, 2.25rem);
+            color: var(--color-primary);
+            display: block;
+            margin-bottom: 8px;
+        }
+        .section-title p { color: var(--color-text-light); font-size: 1.05rem; max-width: 600px; margin: 0 auto; }
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 80px;
+            height: 3px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+            margin: 20px auto 0;
+            border-radius: 2px;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 14px 32px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            letter-spacing: 0.5px;
+            text-transform: uppercase;
+            border-radius: var(--border-radius-xl);
+            transition: all var(--transition-base);
+            cursor: pointer;
+            overflow: hidden;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+            color: var(--color-white);
+            box-shadow: var(--shadow-md);
+        }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+
+        .btn-secondary {
+            background: transparent;
+            color: var(--color-primary);
+            border: 2px solid var(--color-primary);
+        }
+        .btn-secondary:hover { background: var(--color-primary); color: var(--color-white); }
+
+        /* PROTOTYPE BANNER */
+        .prototype-banner {
+            position: fixed;
+            top: 80px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #ffd700, #ffb347);
+            color: #3d2817;
+            padding: 10px 24px;
+            border-radius: var(--border-radius-xl);
+            font-size: 0.85rem;
+            font-weight: 600;
+            z-index: 999;
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            animation: bannerPulse 3s ease-in-out infinite;
+        }
+        @keyframes bannerPulse {
+            0%, 100% { transform: translateX(-50%) scale(1); }
+            50% { transform: translateX(-50%) scale(1.02); }
+        }
+        .prototype-banner i { color: #a85f68; }
+
+        /* PRELOADER */
+        .preloader {
+            position: fixed;
+            inset: 0;
+            background: var(--color-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 9999;
+            transition: opacity 0.6s ease, visibility 0.6s ease;
+        }
+        .preloader.hidden { opacity: 0; visibility: hidden; }
+        .preloader-logo {
+            font-family: var(--font-script);
+            font-size: 3rem;
+            color: var(--color-primary);
+            margin-bottom: 20px;
+        }
+        .preloader-spinner {
+            width: 60px;
+            height: 60px;
+            border: 4px solid var(--color-secondary);
+            border-top-color: var(--color-primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        /* HEADER */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background: rgba(253, 248, 243, 0.95);
+            backdrop-filter: blur(10px);
+            transition: all var(--transition-base);
+            padding: 20px 0;
+        }
+        .header.scrolled { padding: 12px 0; box-shadow: var(--shadow-sm); }
+        .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            z-index: 1001;
+        }
+        .logo-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            font-size: 1.4rem;
+            box-shadow: var(--shadow-md);
+        }
+        .logo-text { display: flex; flex-direction: column; line-height: 1.1; }
+        .logo-text span:first-child {
+            font-family: var(--font-script);
+            font-size: 1.8rem;
+            color: var(--color-primary);
+        }
+        .logo-text span:last-child {
+            font-size: 0.75rem;
+            color: var(--color-text-light);
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .nav { display: flex; align-items: center; gap: 36px; }
+        .nav-list { display: flex; gap: 32px; }
+        .nav-link {
+            font-size: 0.95rem;
+            font-weight: 500;
+            position: relative;
+            padding: 4px 0;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 0;
+            height: 2px;
+            background: var(--color-primary);
+            transition: width var(--transition-base);
+        }
+        .nav-link:hover::after, .nav-link.active::after { width: 100%; }
+        .nav-link:hover { color: var(--color-primary); }
+
+        .header-actions { display: flex; align-items: center; gap: 16px; }
+        .header-phone {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+        .header-phone:hover { color: var(--color-primary); }
+        .header-phone i { color: var(--color-primary); }
+
+        .cart-btn {
+            position: relative;
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: var(--color-secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .cart-btn:hover { background: var(--color-primary); color: var(--color-white); transform: scale(1.05); }
+        .cart-count {
+            position: absolute;
+            top: -4px;
+            right: -4px;
+            width: 22px;
+            height: 22px;
+            background: var(--color-accent);
+            color: var(--color-white);
+            border-radius: 50%;
+            font-size: 0.75rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--color-bg);
+        }
+        .cart-count.hidden { display: none; }
+
+        .burger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            width: 30px;
+            height: 30px;
+            justify-content: center;
+            z-index: 1001;
+        }
+        .burger span {
+            display: block;
+            width: 100%;
+            height: 3px;
+            background: var(--color-text);
+            border-radius: 2px;
+            transition: all var(--transition-base);
+        }
+        .burger.active span:nth-child(1) { transform: translateY(8px) rotate(45deg); }
+        .burger.active span:nth-child(2) { opacity: 0; }
+        .burger.active span:nth-child(3) { transform: translateY(-8px) rotate(-45deg); }
+
+        /* HERO */
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, var(--color-bg) 0%, var(--color-secondary) 100%);
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            right: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(212, 165, 116, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0); }
+            50% { transform: translate(30px, -30px); }
+        }
+
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content { animation: fadeInLeft 1s ease; }
+        @keyframes fadeInLeft {
+            from { opacity: 0; transform: translateX(-30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: var(--color-white);
+            border-radius: var(--border-radius-xl);
+            font-size: 0.85rem;
+            font-weight: 500;
+            color: var(--color-primary-dark);
+            margin-bottom: 24px;
+            box-shadow: var(--shadow-sm);
+        }
+        .hero-badge i { color: var(--color-gold); }
+
+        .hero-title { font-size: clamp(2.5rem, 5vw, 4rem); line-height: 1.1; margin-bottom: 24px; }
+        .hero-title .script {
+            font-family: var(--font-script);
+            color: var(--color-primary);
+            font-size: 1.2em;
+            display: block;
+            margin-bottom: 8px;
+        }
+        .hero-description {
+            font-size: 1.1rem;
+            color: var(--color-text-light);
+            margin-bottom: 36px;
+            max-width: 500px;
+        }
+        .hero-buttons { display: flex; gap: 16px; flex-wrap: wrap; margin-bottom: 48px; }
+        .hero-stats { display: flex; gap: 40px; flex-wrap: wrap; }
+        .hero-stat { text-align: left; }
+        .hero-stat-number {
+            font-family: var(--font-heading);
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            line-height: 1;
+            margin-bottom: 4px;
+        }
+        .hero-stat-label { font-size: 0.9rem; color: var(--color-text-light); }
+
+        .hero-visual { position: relative; animation: fadeInRight 1s ease; }
+        @keyframes fadeInRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .hero-image-wrapper {
+            position: relative;
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-xl);
+            aspect-ratio: 4/5;
+        }
+        .hero-image-wrapper img { width: 100%; height: 100%; object-fit: cover; }
+
+        .hero-floating-card {
+            position: absolute;
+            background: var(--color-white);
+            padding: 16px 24px;
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            animation: floatCard 4s ease-in-out infinite;
+        }
+        @keyframes floatCard {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .hero-floating-card.card-1 { top: 10%; left: -10%; }
+        .hero-floating-card.card-2 { bottom: 15%; right: -8%; animation-delay: 1s; }
+        .hero-floating-card-icon {
+            width: 48px;
+            height: 48px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            font-size: 1.2rem;
+        }
+        .hero-floating-card-text { display: flex; flex-direction: column; }
+        .hero-floating-card-text strong { font-size: 1rem; }
+        .hero-floating-card-text span { font-size: 0.8rem; color: var(--color-text-light); }
+
+        /* FEATURES */
+        .features { padding: 80px 0; background: var(--color-white); }
+        .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; }
+        .feature-card {
+            text-align: center;
+            padding: 40px 24px;
+            background: var(--color-bg);
+            border-radius: var(--border-radius-md);
+            transition: all var(--transition-base);
+            position: relative;
+            overflow: hidden;
+        }
+        .feature-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+            transform: scaleX(0);
+            transition: transform var(--transition-base);
+            transform-origin: left;
+        }
+        .feature-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+        .feature-card:hover::before { transform: scaleX(1); }
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--color-primary-light), var(--color-secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            font-size: 2rem;
+            color: var(--color-primary-dark);
+            transition: all var(--transition-base);
+        }
+        .feature-card:hover .feature-icon {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            color: var(--color-white);
+            transform: rotateY(360deg);
+        }
+        .feature-title { font-size: 1.25rem; margin-bottom: 12px; }
+        .feature-text { color: var(--color-text-light); font-size: 0.95rem; }
+
+        /* ABOUT */
+        .about { background: var(--color-bg); }
+        .about-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+        .about-images { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .about-image {
+            border-radius: var(--border-radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            aspect-ratio: 3/4;
+            transition: transform var(--transition-base);
+        }
+        .about-image:hover { transform: scale(1.02); }
+        .about-image:nth-child(2) { margin-top: 40px; }
+        .about-image img { width: 100%; height: 100%; object-fit: cover; }
+        .about-experience {
+            position: absolute;
+            bottom: -30px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--color-white);
+            padding: 24px 32px;
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--shadow-lg);
+            text-align: center;
+            z-index: 2;
+        }
+        .about-experience-number {
+            font-family: var(--font-heading);
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--color-primary);
+            line-height: 1;
+        }
+        .about-experience-text { font-size: 0.9rem; color: var(--color-text-light); margin-top: 4px; }
+        .about-content h2 { font-size: clamp(2rem, 3.5vw, 2.75rem); margin-bottom: 20px; }
+        .about-content .subtitle {
+            font-family: var(--font-script);
+            font-size: 2rem;
+            color: var(--color-primary);
+            display: block;
+            margin-bottom: 8px;
+        }
+        .about-content p { color: var(--color-text-light); margin-bottom: 20px; font-size: 1.05rem; }
+        .about-list { margin: 24px 0 32px; }
+        .about-list li { display: flex; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+        .about-list li i { color: var(--color-primary); font-size: 1.2rem; margin-top: 4px; flex-shrink: 0; }
+
+        /* CATALOG */
+        .catalog { background: var(--color-white); }
+        .catalog-filters { display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; margin-bottom: 48px; }
+        .filter-btn {
+            padding: 10px 24px;
+            background: var(--color-bg);
+            border-radius: var(--border-radius-xl);
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all var(--transition-base);
+        }
+        .filter-btn:hover { background: var(--color-secondary); }
+        .filter-btn.active {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+            color: var(--color-white);
+            box-shadow: var(--shadow-md);
+        }
+
+        .catalog-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 32px; }
+        .product-card {
+            background: var(--color-white);
+            border-radius: var(--border-radius-md);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-base);
+            display: flex;
+            flex-direction: column;
+        }
+        .product-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+        .product-image { position: relative; aspect-ratio: 1; overflow: hidden; }
+        .product-image img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--transition-slow); }
+        .product-card:hover .product-image img { transform: scale(1.08); }
+        .product-badge {
+            position: absolute;
+            top: 16px;
+            left: 16px;
+            padding: 6px 14px;
+            color: var(--color-white);
+            border-radius: var(--border-radius-xl);
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            z-index: 2;
+        }
+        .product-badge.new { background: var(--color-gold); }
+        .product-badge.hit { background: var(--color-primary); }
+        .product-actions {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            opacity: 0;
+            transform: translateX(20px);
+            transition: all var(--transition-base);
+            z-index: 2;
+        }
+        .product-card:hover .product-actions { opacity: 1; transform: translateX(0); }
+        .product-action-btn {
+            width: 40px;
+            height: 40px;
+            background: var(--color-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow-sm);
+        }
+        .product-action-btn:hover { background: var(--color-primary); color: var(--color-white); }
+        .product-info { padding: 24px; flex: 1; display: flex; flex-direction: column; }
+        .product-category {
+            font-size: 0.8rem;
+            color: var(--color-primary);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        .product-title { font-size: 1.25rem; margin-bottom: 8px; }
+        .product-description { font-size: 0.9rem; color: var(--color-text-light); margin-bottom: 16px; flex: 1; }
+        .product-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding-top: 16px;
+            border-top: 1px solid var(--color-secondary);
+        }
+        .product-price { display: flex; flex-direction: column; }
+        .product-price-current {
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--color-primary);
+        }
+        .product-price-unit { font-size: 0.8rem; color: var(--color-text-light); }
+        .product-order-btn {
+            padding: 10px 20px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-primary-dark));
+            color: var(--color-white);
+            border-radius: var(--border-radius-xl);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        .product-order-btn:hover { transform: scale(1.05); box-shadow: var(--shadow-md); }
+        .catalog-more { text-align: center; margin-top: 48px; }
+
+        /* CALCULATOR */
+        .calculator { background: linear-gradient(135deg, var(--color-secondary) 0%, var(--color-bg) 100%); }
+        .calculator-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+        .calculator-form {
+            background: var(--color-white);
+            padding: 40px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-lg);
+        }
+        .calculator-form h3 { font-size: 1.75rem; margin-bottom: 8px; }
+        .calculator-form > p { color: var(--color-text-light); margin-bottom: 32px; }
+        .form-group { margin-bottom: 24px; }
+        .form-label { display: block; margin-bottom: 8px; font-weight: 500; font-size: 0.95rem; }
+        .form-label span { color: var(--color-accent); }
+        .form-input, .form-select, .form-textarea {
+            width: 100%;
+            padding: 14px 18px;
+            border: 2px solid var(--color-secondary);
+            border-radius: var(--border-radius-sm);
+            font-family: inherit;
+            font-size: 0.95rem;
+            background: var(--color-bg);
+            transition: all var(--transition-base);
+        }
+        .form-input:focus, .form-select:focus, .form-textarea:focus {
+            outline: none;
+            border-color: var(--color-primary);
+            background: var(--color-white);
+        }
+        .form-textarea { resize: vertical; min-height: 100px; }
+
+        .weight-selector { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+        .weight-option {
+            padding: 16px 8px;
+            background: var(--color-bg);
+            border: 2px solid transparent;
+            border-radius: var(--border-radius-sm);
+            text-align: center;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+        .weight-option:hover { border-color: var(--color-primary-light); }
+        .weight-option.selected { background: var(--color-primary); color: var(--color-white); border-color: var(--color-primary); }
+        .weight-option-value { font-size: 1.25rem; font-weight: 700; display: block; margin-bottom: 4px; }
+        .weight-option-label { font-size: 0.8rem; opacity: 0.8; }
+
+        .flavor-selector { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+        .flavor-option {
+            padding: 16px;
+            background: var(--color-bg);
+            border: 2px solid transparent;
+            border-radius: var(--border-radius-sm);
+            cursor: pointer;
+            transition: all var(--transition-base);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .flavor-option:hover { border-color: var(--color-primary-light); }
+        .flavor-option.selected { background: var(--color-secondary); border-color: var(--color-primary); }
+        .flavor-icon {
+            width: 40px;
+            height: 40px;
+            background: var(--color-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .flavor-name { font-weight: 500; font-size: 0.95rem; }
+
+        .calculator-result {
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            padding: 40px;
+            border-radius: var(--border-radius-lg);
+            color: var(--color-white);
+            position: sticky;
+            top: 100px;
+            box-shadow: var(--shadow-lg);
+        }
+        .calculator-result h3 { color: var(--color-white); font-size: 1.5rem; margin-bottom: 24px; text-align: center; }
+        .result-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        .result-item:last-of-type { border-bottom: none; }
+        .result-label { font-size: 0.95rem; opacity: 0.9; }
+        .result-value { font-weight: 600; }
+        .result-total { margin-top: 24px; padding-top: 24px; border-top: 2px solid rgba(255, 255, 255, 0.3); text-align: center; }
+        .result-total-label { font-size: 1rem; opacity: 0.9; margin-bottom: 8px; }
+        .result-total-value { font-family: var(--font-heading); font-size: 3rem; font-weight: 700; line-height: 1; }
+        .result-total-currency { font-size: 1.5rem; margin-left: 8px; }
+        .calculator-result .btn { width: 100%; margin-top: 24px; background: var(--color-white); color: var(--color-primary-dark); }
+
+        /* GALLERY */
+        .gallery { background: var(--color-white); }
+        .gallery-grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 200px; gap: 16px; }
+        .gallery-item {
+            border-radius: var(--border-radius-md);
+            overflow: hidden;
+            position: relative;
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+        .gallery-item:hover { transform: scale(1.02); z-index: 2; box-shadow: var(--shadow-xl); }
+        .gallery-item:nth-child(1) { grid-row: span 2; }
+        .gallery-item:nth-child(4) { grid-row: span 2; }
+        .gallery-item:nth-child(6) { grid-column: span 2; }
+        .gallery-item:nth-child(8) { grid-row: span 2; }
+        .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform var(--transition-slow); }
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
+            display: flex;
+            align-items: flex-end;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity var(--transition-base);
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-overlay h4 { color: var(--color-white); font-size: 1.2rem; margin-bottom: 4px; }
+        .gallery-overlay p { color: var(--color-white); font-size: 0.85rem; opacity: 0.9; }
+
+        /* PROCESS */
+        .process { background: var(--color-bg); }
+        .process-steps { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; }
+        .process-step {
+            text-align: center;
+            padding: 32px 24px;
+            background: var(--color-white);
+            border-radius: var(--border-radius-md);
+            position: relative;
+            transition: all var(--transition-base);
+        }
+        .process-step:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); }
+        .process-step-number {
+            position: absolute;
+            top: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            color: var(--color-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+            box-shadow: var(--shadow-md);
+        }
+        .process-step-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--color-secondary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 20px auto;
+            font-size: 2rem;
+            color: var(--color-primary);
+        }
+        .process-step h3 { font-size: 1.2rem; margin-bottom: 12px; }
+        .process-step p { color: var(--color-text-light); font-size: 0.95rem; }
+
+        /* REVIEWS */
+        .reviews { background: var(--color-white); overflow: hidden; }
+        .reviews-slider { position: relative; max-width: 900px; margin: 0 auto; }
+        .reviews-track { overflow: hidden; }
+        .reviews-slides { display: flex; transition: transform 0.5s ease; }
+        .review-slide { min-width: 100%; padding: 0 20px; }
+        .review-card {
+            background: var(--color-bg);
+            padding: 40px;
+            border-radius: var(--border-radius-lg);
+            text-align: center;
+            position: relative;
+        }
+        .review-card::before {
+            content: '"';
+            position: absolute;
+            top: 20px;
+            left: 40px;
+            font-family: var(--font-heading);
+            font-size: 6rem;
+            color: var(--color-primary-light);
+            line-height: 1;
+            opacity: 0.5;
+        }
+        .review-stars { display: flex; justify-content: center; gap: 4px; margin-bottom: 20px; color: var(--color-gold); font-size: 1.2rem; }
+        .review-text {
+            font-size: 1.1rem;
+            line-height: 1.7;
+            margin-bottom: 24px;
+            font-style: italic;
+            position: relative;
+            z-index: 1;
+        }
+        .review-author { display: flex; align-items: center; justify-content: center; gap: 16px; }
+        .review-avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            font-family: var(--font-heading);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+        .review-author-info { text-align: left; }
+        .review-author-name { font-weight: 600; font-size: 1.05rem; }
+        .review-author-role { font-size: 0.85rem; color: var(--color-text-light); }
+        .reviews-controls { display: flex; justify-content: center; gap: 16px; margin-top: 32px; }
+        .review-control-btn {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: var(--color-white);
+            color: var(--color-primary);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .review-control-btn:hover { background: var(--color-primary); color: var(--color-white); transform: scale(1.1); }
+        .reviews-dots { display: flex; justify-content: center; gap: 8px; margin-top: 24px; }
+        .review-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--color-secondary);
+            cursor: pointer;
+            transition: all var(--transition-base);
+        }
+        .review-dot.active { background: var(--color-primary); width: 30px; border-radius: 5px; }
+
+        /* DELIVERY */
+        .delivery {
+            background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-accent) 100%);
+            color: var(--color-white);
+            position: relative;
+            overflow: hidden;
+        }
+        .delivery::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .delivery .section-title h2, .delivery .section-title p { color: var(--color-white); }
+        .delivery .section-title .subtitle { color: var(--color-cream); }
+        .delivery .section-title::after { background: var(--color-white); }
+        .delivery-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 32px; position: relative; z-index: 1; }
+        .delivery-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 32px;
+            border-radius: var(--border-radius-md);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transition: all var(--transition-base);
+        }
+        .delivery-card:hover { background: rgba(255, 255, 255, 0.15); transform: translateY(-8px); }
+        .delivery-card-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--color-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            color: var(--color-primary);
+            margin-bottom: 20px;
+        }
+        .delivery-card h3 { color: var(--color-white); font-size: 1.3rem; margin-bottom: 12px; }
+        .delivery-card p { opacity: 0.9; font-size: 0.95rem; margin-bottom: 16px; }
+        .delivery-card-price { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; }
+
+        /* CONTACT */
+        .contact { background: var(--color-bg); }
+        .contact-inner { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; }
+        .contact-info { padding-right: 40px; }
+        .contact-info h2 { font-size: clamp(2rem, 3.5vw, 2.75rem); margin-bottom: 16px; }
+        .contact-info .subtitle {
+            font-family: var(--font-script);
+            font-size: 2rem;
+            color: var(--color-primary);
+            display: block;
+            margin-bottom: 8px;
+        }
+        .contact-info > p { color: var(--color-text-light); margin-bottom: 32px; font-size: 1.05rem; }
+        .contact-list { margin-bottom: 32px; }
+        .contact-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+            margin-bottom: 24px;
+            padding: 20px;
+            background: var(--color-white);
+            border-radius: var(--border-radius-md);
+            transition: all var(--transition-base);
+        }
+        .contact-item:hover { transform: translateX(8px); box-shadow: var(--shadow-md); }
+        .contact-item-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            font-size: 1.2rem;
+            flex-shrink: 0;
+        }
+        .contact-item-content h4 { font-size: 1rem; margin-bottom: 4px; }
+        .contact-item-content p, .contact-item-content a { color: var(--color-text-light); font-size: 0.95rem; }
+        .contact-item-content a:hover { color: var(--color-primary); }
+        .contact-socials { display: flex; gap: 12px; }
+        .social-link {
+            width: 48px;
+            height: 48px;
+            background: var(--color-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            transition: all var(--transition-base);
+            box-shadow: var(--shadow-sm);
+        }
+        .social-link:hover { background: var(--color-primary); color: var(--color-white); transform: translateY(-4px); }
+        .contact-form-wrapper {
+            background: var(--color-white);
+            padding: 40px;
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-lg);
+        }
+        .contact-form-wrapper h3 { font-size: 1.5rem; margin-bottom: 8px; }
+        .contact-form-wrapper > p { color: var(--color-text-light); margin-bottom: 24px; }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+        .form-checkbox { display: flex; align-items: flex-start; gap: 10px; margin: 16px 0 24px; }
+        .form-checkbox input { margin-top: 4px; width: 18px; height: 18px; accent-color: var(--color-primary); }
+        .form-checkbox label { font-size: 0.85rem; color: var(--color-text-light); line-height: 1.5; }
+        .form-checkbox a { color: var(--color-primary); text-decoration: underline; }
+
+        /* FOOTER */
+        .footer { background: var(--color-text); color: var(--color-white); padding: 80px 0 0; }
+        .footer-top {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1.5fr;
+            gap: 40px;
+            padding-bottom: 60px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .footer-brand { max-width: 360px; }
+        .footer-brand .logo { color: var(--color-white); margin-bottom: 20px; }
+        .footer-brand p { color: rgba(255, 255, 255, 0.7); margin-bottom: 24px; font-size: 0.95rem; }
+        .footer-column h4 {
+            color: var(--color-white);
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+            position: relative;
+            padding-bottom: 12px;
+        }
+        .footer-column h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background: var(--color-primary);
+        }
+        .footer-links { display: flex; flex-direction: column; gap: 12px; }
+        .footer-links a { color: rgba(255, 255, 255, 0.7); font-size: 0.95rem; }
+        .footer-links a:hover { color: var(--color-primary); }
+        .footer-schedule { display: flex; flex-direction: column; gap: 12px; }
+        .footer-schedule-item {
+            display: flex;
+            justify-content: space-between;
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 0.9rem;
+            padding-bottom: 8px;
+            border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+        }
+        .footer-schedule-item span:last-child { color: var(--color-primary-light); font-weight: 500; }
+        .footer-bottom {
+            padding: 24px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 16px;
+        }
+        .footer-bottom p { color: rgba(255, 255, 255, 0.5); font-size: 0.85rem; }
+
+        /* MODAL */
+        .modal {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.7);
+            backdrop-filter: blur(8px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 2000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all var(--transition-base);
+            padding: 20px;
+        }
+        .modal.active { opacity: 1; visibility: visible; }
+        .modal-content {
+            background: var(--color-white);
+            border-radius: var(--border-radius-lg);
+            max-width: 600px;
+            width: 100%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            transform: scale(0.9);
+            transition: transform var(--transition-base);
+        }
+        .modal.active .modal-content { transform: scale(1); }
+        .modal-close {
+            position: absolute;
+            top: 16px;
+            right: 16px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: var(--color-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            z-index: 1;
+        }
+        .modal-close:hover { background: var(--color-accent); color: var(--color-white); transform: rotate(90deg); }
+        .modal-body { padding: 40px; }
+
+        /* CART SIDEBAR */
+        .cart-sidebar {
+            position: fixed;
+            top: 0;
+            right: -400px;
+            width: 400px;
+            max-width: 100%;
+            height: 100vh;
+            background: var(--color-white);
+            z-index: 1500;
+            box-shadow: var(--shadow-xl);
+            transition: right var(--transition-base);
+            display: flex;
+            flex-direction: column;
+        }
+        .cart-sidebar.active { right: 0; }
+        .cart-header {
+            padding: 24px;
+            border-bottom: 1px solid var(--color-secondary);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .cart-close {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--color-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .cart-items { flex: 1; overflow-y: auto; padding: 24px; }
+        .cart-empty { text-align: center; padding: 40px 20px; color: var(--color-text-light); }
+        .cart-empty i { font-size: 4rem; color: var(--color-secondary); margin-bottom: 16px; }
+        .cart-item {
+            display: flex;
+            gap: 16px;
+            padding: 16px 0;
+            border-bottom: 1px solid var(--color-secondary);
+        }
+        .cart-item-image {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--border-radius-sm);
+            overflow: hidden;
+            flex-shrink: 0;
+        }
+        .cart-item-image img { width: 100%; height: 100%; object-fit: cover; }
+        .cart-item-info { flex: 1; }
+        .cart-item-title { font-weight: 600; margin-bottom: 4px; }
+        .cart-item-price { color: var(--color-primary); font-weight: 600; margin-bottom: 8px; }
+        .cart-item-controls { display: flex; align-items: center; gap: 12px; }
+        .cart-qty-btn {
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--color-bg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+        .cart-qty-btn:hover { background: var(--color-primary); color: var(--color-white); }
+        .cart-qty { font-weight: 600; min-width: 20px; text-align: center; }
+        .cart-item-remove { color: var(--color-accent); font-size: 0.85rem; margin-left: auto; }
+        .cart-footer { padding: 24px; border-top: 1px solid var(--color-secondary); background: var(--color-bg); }
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        .cart-total-value { font-family: var(--font-heading); font-size: 1.5rem; color: var(--color-primary); }
+        .cart-footer .btn { width: 100%; }
+
+        /* SCROLL TOP */
+        .scroll-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+            color: var(--color-white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            box-shadow: var(--shadow-lg);
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(20px);
+            transition: all var(--transition-base);
+            z-index: 999;
+        }
+        .scroll-top.visible { opacity: 1; visibility: visible; transform: translateY(0); }
+
+        /* TOAST */
+        .toast-container {
+            position: fixed;
+            top: 100px;
+            right: 20px;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+        .toast {
+            background: var(--color-white);
+            padding: 16px 24px;
+            border-radius: var(--border-radius-md);
+            box-shadow: var(--shadow-lg);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            min-width: 280px;
+            animation: slideInRight 0.3s ease;
+            border-left: 4px solid var(--color-primary);
+        }
+        .toast.success { border-left-color: #4caf50; }
+        .toast.error { border-left-color: #f44336; }
+        .toast.info { border-left-color: var(--color-primary); }
+        .toast-icon {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--color-white);
+            flex-shrink: 0;
+        }
+        .toast.success .toast-icon { background: #4caf50; }
+        .toast.error .toast-icon { background: #f44336; }
+        .toast.info .toast-icon { background: var(--color-primary); }
+        .toast-content { flex: 1; }
+        .toast-title { font-weight: 600; margin-bottom: 2px; }
+        .toast-message { font-size: 0.85rem; color: var(--color-text-light); }
+        @keyframes slideInRight {
+            from { opacity: 0; transform: translateX(100%); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        /* ANIMATIONS */
+        .fade-in { opacity: 0; transform: translateY(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .fade-in.visible { opacity: 1; transform: translateY(0); }
+        .fade-in-left { opacity: 0; transform: translateX(-30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .fade-in-left.visible { opacity: 1; transform: translateX(0); }
+        .fade-in-right { opacity: 0; transform: translateX(30px); transition: opacity 0.8s ease, transform 0.8s ease; }
+        .fade-in-right.visible { opacity: 1; transform: translateX(0); }
+
+        /* RESPONSIVE */
+        @media (max-width: 1024px) {
+            .hero-inner, .about-inner, .calculator-inner, .contact-inner { grid-template-columns: 1fr; gap: 40px; }
+            .footer-top { grid-template-columns: 1fr 1fr; }
+            .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+            .gallery-item:nth-child(6) { grid-column: span 1; }
+        }
+        @media (max-width: 768px) {
+            .section { padding: 60px 0; }
+            .prototype-banner { font-size: 0.75rem; padding: 8px 16px; top: 70px; }
+            .nav {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 80%;
+                max-width: 320px;
+                height: 100vh;
+                background: var(--color-white);
+                flex-direction: column;
+                align-items: flex-start;
+                padding: 100px 30px 30px;
+                box-shadow: var(--shadow-xl);
+                transition: right var(--transition-base);
+                gap: 20px;
+            }
+            .nav.active { right: 0; }
+            .nav-list { flex-direction: column; width: 100%; gap: 16px; }
+            .nav-link { font-size: 1.1rem; padding: 8px 0; width: 100%; }
+            .burger { display: flex; }
+            .header-phone { display: none; }
+            .hero { padding: 100px 0 60px; }
+            .hero-floating-card { display: none; }
+            .calculator-form, .calculator-result, .contact-form-wrapper { padding: 24px; }
+            .weight-selector { grid-template-columns: repeat(2, 1fr); }
+            .gallery-grid { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 150px; }
+            .gallery-item:nth-child(1), .gallery-item:nth-child(4), .gallery-item:nth-child(8) { grid-row: span 1; }
+            .footer-top { grid-template-columns: 1fr; gap: 32px; }
+            .form-row { grid-template-columns: 1fr; }
+            .cart-sidebar { width: 100%; right: -100%; }
+            .result-total-value { font-size: 2.25rem; }
+        }
+        @media (max-width: 480px) {
+            .container { padding: 0 16px; }
+            .hero-buttons { flex-direction: column; }
+            .hero-buttons .btn { width: 100%; }
+            .catalog-grid { grid-template-columns: 1fr; }
+            .gallery-grid { grid-template-columns: 1fr; grid-auto-rows: 200px; }
+            .modal-body { padding: 24px; }
+        }
+    </style>
+</head>
+<body>
+    <!-- Prototype Banner -->
+    <div class="prototype-banner">
+        <i class="fas fa-info-circle"></i>
+        <span>Это прототип — цены и тексты примерные. Всё можно изменить под ваш бизнес</span>
+    </div>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div style="text-align:center;">
+            <div class="preloader-logo">Bon Safi</div>
+            <div class="preloader-spinner"></div>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header" id="header">
+        <div class="container">
+            <div class="header-inner">
+                <a href="#" class="logo">
+                    <div class="logo-icon"><i class="fas fa-birthday-cake"></i></div>
+                    <div class="logo-text">
+                        <span>Bon Safi</span>
+                        <span>Кушнаренково • Уфа</span>
+                    </div>
+                </a>
+                <nav class="nav" id="nav">
+                    <ul class="nav-list">
+                        <li><a href="#home" class="nav-link active">Главная</a></li>
+                        <li><a href="#about" class="nav-link">О нас</a></li>
+                        <li><a href="#catalog" class="nav-link">Каталог</a></li>
+                        <li><a href="#calculator" class="nav-link">Калькулятор</a></li>
+                        <li><a href="#gallery" class="nav-link">Галерея</a></li>
+                        <li><a href="#reviews" class="nav-link">Отзывы</a></li>
+                        <li><a href="#contact" class="nav-link">Контакты</a></li>
+                    </ul>
+                </nav>
+                <div class="header-actions">
+                    <a href="tel:+79196095171" class="header-phone">
+                        <i class="fas fa-phone"></i>
+                        <span>+7 (919) 609-51-71</span>
+                    </a>
+                    <button class="cart-btn" id="cartBtn" aria-label="Корзина">
+                        <i class="fas fa-shopping-bag"></i>
+                        <span class="cart-count hidden" id="cartCount">0</span>
+                    </button>
+                    <button class="burger" id="burger" aria-label="Меню">
+                        <span></span><span></span><span></span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" id="home">
+        <div class="container">
+            <div class="hero-inner">
+                <div class="hero-content">
+                    <div class="hero-badge">
+                        <i class="fas fa-star"></i>
+                        <span>Авторские торты ручной работы</span>
+                    </div>
+                    <h1 class="hero-title">
+                        <span class="script">Bon Safi</span>
+                        Торты на заказ
+                    </h1>
+                    <p class="hero-description">
+                        Создаём авторские торты, капкейки и десерты для самых важных событий вашей жизни. 
+                        Работаем с Кушнаренково и Уфой. Натуральные ингредиенты, уникальный дизайн и доставка.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#catalog" class="btn btn-primary">
+                            <i class="fas fa-birthday-cake"></i> Смотреть каталог
+                        </a>
+                        <a href="#calculator" class="btn btn-secondary">
+                            <i class="fas fa-calculator"></i> Рассчитать стоимость
+                        </a>
+                    </div>
+                    <div class="hero-stats">
+                        <div class="hero-stat">
+                            <div class="hero-stat-number" data-count="500">0</div>
+                            <div class="hero-stat-label">Счастливых клиентов</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-number" data-count="7">0</div>
+                            <div class="hero-stat-label">Лет опыта</div>
+                        </div>
+                        <div class="hero-stat">
+                            <div class="hero-stat-number" data-count="30">0</div>
+                            <div class="hero-stat-label">Видов десертов</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-visual">
+                    <div class="hero-image-wrapper">
+                        <img src="https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=800&q=80" alt="Авторский торт Bon Safi">
+                    </div>
+                    <div class="hero-floating-card card-1">
+                        <div class="hero-floating-card-icon"><i class="fas fa-award"></i></div>
+                        <div class="hero-floating-card-text">
+                            <strong>Ручная работа</strong>
+                            <span>Каждый торт уникален</span>
+                        </div>
+                    </div>
+                    <div class="hero-floating-card card-2">
+                        <div class="hero-floating-card-icon"><i class="fas fa-truck"></i></div>
+                        <div class="hero-floating-card-text">
+                            <strong>Доставка</strong>
+                            <span>Кушнаренково и Уфа</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="container">
+            <div class="features-grid">
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-leaf"></i></div>
+                    <h3 class="feature-title">Натуральные ингредиенты</h3>
+                    <p class="feature-text">Только свежие продукты. Без консервантов и искусственных красителей.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-paint-brush"></i></div>
+                    <h3 class="feature-title">Авторский дизайн</h3>
+                    <p class="feature-text">Каждый торт — уникальное произведение по вашим пожеланиям.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-clock"></i></div>
+                    <h3 class="feature-title">Точно в срок</h3>
+                    <p class="feature-text">Готовим и доставляем торт точно к вашему празднику.</p>
+                </div>
+                <div class="feature-card fade-in">
+                    <div class="feature-icon"><i class="fas fa-heart"></i></div>
+                    <h3 class="feature-title">С любовью</h3>
+                    <p class="feature-text">Вкладываем душу в каждое изделие. Ваша радость — наша награда.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about section" id="about">
+        <div class="container">
+            <div class="about-inner">
+                <div class="about-images fade-in-left">
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1557925923-cd4648e211a0?w=600&q=80" alt="Капкейки Bon Safi">
+                    </div>
+                    <div class="about-image">
+                        <img src="https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600&q=80" alt="Торт с ягодами">
+                    </div>
+                    <div class="about-experience">
+                        <div class="about-experience-number">7+</div>
+                        <div class="about-experience-text">лет опыта</div>
+                    </div>
+                </div>
+                <div class="about-content fade-in-right">
+                    <span class="subtitle">О нашей кондитерской</span>
+                    <h2>Создаём сладкие шедевры с душой</h2>
+                    <p>
+                        Bon Safi — это домашняя кондитерская, которая начиналась с любви к выпечке 
+                        и выросла в любимое место жителей Кушнаренково и Уфы. Мы верим, что каждый торт 
+                        должен рассказывать историю — историю вашей любви, радости и важных моментов.
+                    </p>
+                    <p>
+                        Работаем только с натуральными ингредиентами, создаём дизайн по вашим пожеланиям 
+                        и всегда на связи, чтобы ваш праздник был идеальным.
+                    </p>
+                    <ul class="about-list">
+                        <li><i class="fas fa-check-circle"></i><span>Индивидуальный подход к каждому заказу</span></li>
+                        <li><i class="fas fa-check-circle"></i><span>Более 30 уникальных рецептов</span></li>
+                        <li><i class="fas fa-check-circle"></i><span>Безопасная доставка в специальной упаковке</span></li>
+                        <li><i class="fas fa-check-circle"></i><span>Работаем с Кушнаренково и Уфой</span></li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary">
+                        <i class="fas fa-envelope"></i> Связаться с нами
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalog -->
+    <section class="catalog section" id="catalog">
+        <div class="container">
+            <div class="section-title fade-in">
+                <span class="subtitle">Наше меню</span>
+                <h2>Каталог тортов и десертов</h2>
+                <p>Выберите идеальный торт для вашего праздника или закажите уникальный дизайн</p>
+            </div>
+            <div class="catalog-filters fade-in">
+                <button class="filter-btn active" data-filter="all">Все</button>
+                <button class="filter-btn" data-filter="wedding">Свадебные</button>
+                <button class="filter-btn" data-filter="kids">Детские</button>
+                <button class="filter-btn" data-filter="birthday">На день рождения</button>
+                <button class="filter-btn" data-filter="cupcakes">Капкейки</button>
+                <button class="filter-btn" data-filter="desserts">Десерты</button>
+            </div>
+            <div class="catalog-grid" id="catalogGrid"></div>
+            <div class="catalog-more fade-in">
+                <button class="btn btn-secondary" id="showMoreBtn">
+                    <i class="fas fa-plus"></i> Показать ещё
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Calculator -->
+    <section class="calculator section" id="calculator">
+        <div class="container">
+            <div class="section-title fade-in">
+                <span class="subtitle">Рассчитайте стоимость</span>
+                <h2>Калькулятор торта</h2>
+                <p>Выберите параметры и узнайте примерную стоимость вашего идеального торта</p>
+            </div>
+            <div class="calculator-inner">
+                <div class="calculator-form fade-in-left">
+                    <h3>Параметры заказа</h3>
+                    <p>Заполните форму и получите расчёт</p>
+                    <div class="form-group">
+                        <label class="form-label">Вес торта <span>*</span></label>
+                        <div class="weight-selector" id="weightSelector">
+                            <div class="weight-option selected" data-weight="1.5" data-price="1800">
+                                <span class="weight-option-value">1.5 кг</span>
+                                <span class="weight-option-label">4-6 гостей</span>
+                            </div>
+                            <div class="weight-option" data-weight="2.5" data-price="3000">
+                                <span class="weight-option-value">2.5 кг</span>
+                                <span class="weight-option-label">8-10 гостей</span>
+                            </div>
+                            <div class="weight-option" data-weight="3.5" data-price="4200">
+                                <span class="weight-option-value">3.5 кг</span>
+                                <span class="weight-option-label">12-15 гостей</span>
+                            </div>
+                            <div class="weight-option" data-weight="5" data-price="6000">
+                                <span class="weight-option-value">5 кг</span>
+                                <span class="weight-option-label">18-20 гостей</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Начинка <span>*</span></label>
+                        <div class="flavor-selector" id="flavorSelector">
+                            <div class="flavor-option selected" data-flavor="Медовик классический" data-price="0">
+                                <div class="flavor-icon">🍯</div>
+                                <div class="flavor-name">Медовик</div>
+                            </div>
+                            <div class="flavor-option" data-flavor="Наполеон" data-price="200">
+                                <div class="flavor-icon">🍰</div>
+                                <div class="flavor-name">Наполеон</div>
+                            </div>
+                            <div class="flavor-option" data-flavor="Красный бархат" data-price="300">
+                                <div class="flavor-icon">🎂</div>
+                                <div class="flavor-name">Красный бархат</div>
+                            </div>
+                            <div class="flavor-option" data-flavor="Шоколадный" data-price="250">
+                                <div class="flavor-icon">🍫</div>
+                                <div class="flavor-name">Шоколадный</div>
+                            </div>
+                            <div class="flavor-option" data-flavor="Фруктовый" data-price="350">
+                                <div class="flavor-icon">🍓</div>
+                                <div class="flavor-name">Фруктовый</div>
+                            </div>
+                            <div class="flavor-option" data-flavor="Морковный" data-price="200">
+                                <div class="flavor-icon">🥕</div>
+                                <div class="flavor-name">Морковный</div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Количество ярусов</label>
+                        <select class="form-select" id="tiersSelect">
+                            <option value="1" data-price="0">1 ярус (стандарт)</option>
+                            <option value="2" data-price="1500">2 яруса (+1500 ₽)</option>
+                            <option value="3" data-price="3500">3 яруса (+3500 ₽)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Декор</label>
+                        <select class="form-select" id="decorSelect">
+                            <option value="standard" data-price="0">Стандартный</option>
+                            <option value="flowers" data-price="800">Живые цветы (+800 ₽)</option>
+                            <option value="figures" data-price="1200">Фигурки из мастики (+1200 ₽)</option>
+                            <option value="premium" data-price="2500">Премиум декор (+2500 ₽)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Дополнительно</label>
+                        <select class="form-select" id="extraSelect">
+                            <option value="none" data-price="0">Без дополнений</option>
+                            <option value="inscription" data-price="300">Надпись (+300 ₽)</option>
+                            <option value="photo" data-price="500">Фото-печать (+500 ₽)</option>
+                            <option value="both" data-price="700">Надпись + фото (+700 ₽)</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="calculator-result fade-in-right">
+                    <h3>Ваш заказ</h3>
+                    <div class="result-item"><span class="result-label">Вес:</span><span class="result-value" id="resultWeight">1.5 кг</span></div>
+                    <div class="result-item"><span class="result-label">Начинка:</span><span class="result-value" id="resultFlavor">Медовик</span></div>
+                    <div class="result-item"><span class="result-label">Ярусы:</span><span class="result-value" id="resultTiers">1 ярус</span></div>
+                    <div class="result-item"><span class="result-label">Декор:</span><span class="result-value" id="resultDecor">Стандартный</span></div>
+                    <div class="result-item"><span class="result-label">Дополнительно:</span><span class="result-value" id="resultExtra">Без дополнений</span></div>
+                    <div class="result-total">
+                        <div class="result-total-label">Итого к оплате:</div>
+                        <div class="result-total-value">
+                            <span id="resultTotal">1800</span>
+                            <span class="result-total-currency">₽</span>
+                        </div>
+                    </div>
+                    <button class="btn" id="orderFromCalcBtn">
+                        <i class="fas fa-shopping-bag"></i> Оформить заказ
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery -->
+    <section class="gallery section" id="gallery">
+        <div class="container">
+            <div class="section-title fade-in">
+                <span class="subtitle">Наши работы</span>
+                <h2>Галерея тортов</h2>
+                <p>Посмотрите, какие сладкие шедевры мы создали для наших клиентов</p>
+            </div>
+            <div class="gallery-grid fade-in">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1535141192574-5d4897c12636?w=600&q=80" alt="Свадебный торт">
+                    <div class="gallery-overlay"><div><h4>Свадебный торт</h4><p>3 яруса, живые цветы</p></div></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1557925923-cd4648e211a0?w=600&q=80" alt="Капкейки">
+                    <div class="gallery-overlay"><div><h4>Капкейки</h4><p>Набор 12 штук</p></div></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1621303837172-4174c226634a?w=600&q=80" alt="Детский торт">
+                    <div class="gallery-overlay"><div><h4>Детский торт</h4><p>Единорог</p></div></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=600&q=80" alt="Юбилейный торт">
+                    <div class="gallery-overlay"><div><h4>Юбилейный торт</h4><p>50 лет</p></div></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1586788680434-30d324b2d46f?w=600&q=80" alt="Муссовый торт">
+                    <div class="gallery-overlay"><div><h4>Муссовый торт</h4><p>Зеркальная глазурь</p></div></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1587668178277-295251f900ce?w=800&q=80" alt="Макаронс">
+                    <div class="gallery-overlay"><div><h4>Макаронс</h4><p>Ассорти 20 штук</p></div></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80" alt="Чизкейк">
+                    <div class="gallery-overlay"><div><h4>Чизкейк</h4><p>Нью-Йорк классик</p></div></div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=600&q=80" alt="Красный бархат">
+                    <div class="gallery-overlay"><div><h4>Красный бархат</h4><p>Классика жанра</p></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Process -->
+    <section class="process section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <span class="subtitle">Как мы работаем</span>
+                <h2>4 простых шага</h2>
+                <p>От идеи до готового торта — всё просто и прозрачно</p>
+            </div>
+            <div class="process-steps">
+                <div class="process-step fade-in">
+                    <div class="process-step-number">1</div>
+                    <div class="process-step-icon"><i class="fas fa-comments"></i></div>
+                    <h3>Обсуждение</h3>
+                    <p>Свяжитесь с нами. Обсудим ваши пожелания, дату и бюджет.</p>
+                </div>
+                <div class="process-step fade-in">
+                    <div class="process-step-number">2</div>
+                    <div class="process-step-icon"><i class="fas fa-pencil-ruler"></i></div>
+                    <h3>Эскиз</h3>
+                    <p>Создадим эскиз будущего торта. Вы сможете внести правки.</p>
+                </div>
+                <div class="process-step fade-in">
+                    <div class="process-step-number">3</div>
+                    <div class="process-step-icon"><i class="fas fa-birthday-cake"></i></div>
+                    <h3>Приготовление</h3>
+                    <p>Готовим торт из свежих ингредиентов с вниманием к деталям.</p>
+                </div>
+                <div class="process-step fade-in">
+                    <div class="process-step-number">4</div>
+                    <div class="process-step-icon"><i class="fas fa-truck"></i></div>
+                    <h3>Доставка</h3>
+                    <p>Привезём торт в специальной упаковке точно в срок.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews -->
+    <section class="reviews section" id="reviews">
+        <div class="container">
+            <div class="section-title fade-in">
+                <span class="subtitle">Отзывы клиентов</span>
+                <h2>Что говорят о нас</h2>
+                <p>Более 500 довольных клиентов доверили нам свои праздники</p>
+            </div>
+            <div class="reviews-slider fade-in">
+                <div class="reviews-track">
+                    <div class="reviews-slides" id="reviewsSlides">
+                        <div class="review-slide">
+                            <div class="review-card">
+                                <div class="review-stars">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                                <p class="review-text">
+                                    Заказывали торт на день рождения дочки — получили настоящее произведение искусства! 
+                                    Красиво, вкусно, дети были в восторге. Спасибо большое, обязательно обратимся ещё!
+                                </p>
+                                <div class="review-author">
+                                    <div class="review-avatar">АК</div>
+                                    <div class="review-author-info">
+                                        <div class="review-author-name">Айгуль К.</div>
+                                        <div class="review-author-role">Кушнаренково</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="review-slide">
+                            <div class="review-card">
+                                <div class="review-stars">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                                <p class="review-text">
+                                    Медовик просто тает во рту! Такой нежный, в меру сладкий. 
+                                    Заказываю уже не первый раз и всегда на высоте. Рекомендую всем!
+                                </p>
+                                <div class="review-author">
+                                    <div class="review-avatar">РХ</div>
+                                    <div class="review-author-info">
+                                        <div class="review-author-name">Регина Х.</div>
+                                        <div class="review-author-role">Уфа</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="review-slide">
+                            <div class="review-card">
+                                <div class="review-stars">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                                <p class="review-text">
+                                    Делали заказ на корпоратив — торт с нашим логотипом. 
+                                    Всё выполнили точно в срок, качество на высоте. Коллеги были в восторге!
+                                </p>
+                                <div class="review-author">
+                                    <div class="review-avatar">ИМ</div>
+                                    <div class="review-author-info">
+                                        <div class="review-author-name">Ильдар М.</div>
+                                        <div class="review-author-role">Кушнаренково</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="review-slide">
+                            <div class="review-card">
+                                <div class="review-stars">
+                                    <i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i>
+                                </div>
+                                <p class="review-text">
+                                    Свадебный торт получился именно таким, как мы мечтали! 
+                                    Нежный, красивый, все гости спрашивали, где заказывали. Огромное спасибо!
+                                </p>
+                                <div class="review-author">
+                                    <div class="review-avatar">ЛС</div>
+                                    <div class="review-author-info">
+                                        <div class="review-author-name">Лилия и Рустам</div>
+                                        <div class="review-author-role">Свадьба, 2026</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="reviews-controls">
+                    <button class="review-control-btn" id="prevReview" aria-label="Предыдущий"><i class="fas fa-chevron-left"></i></button>
+                    <button class="review-control-btn" id="nextReview" aria-label="Следующий"><i class="fas fa-chevron-right"></i></button>
+                </div>
+                <div class="reviews-dots" id="reviewsDots"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Delivery -->
+    <section class="delivery section">
+        <div class="container">
+            <div class="section-title fade-in">
+                <span class="subtitle">Условия доставки</span>
+                <h2>Доставим ваш торт</h2>
+                <p>Работаем по Кушнаренково, Уфе и Кушнаренковскому району</p>
+            </div>
+            <div class="delivery-grid">
+                <div class="delivery-card fade-in">
+                    <div class="delivery-card-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <h3>По Кушнаренково</h3>
+                    <p>Доставка в пределах села. Привезём в удобное для вас время.</p>
+                    <div class="delivery-card-price">Бесплатно от 3000 ₽</div>
+                </div>
+                <div class="delivery-card fade-in">
+                    <div class="delivery-card-icon"><i class="fas fa-city"></i></div>
+                    <h3>По Уфе</h3>
+                    <p>Доставка в Уфу по договорённости. Специальная упаковка.</p>
+                    <div class="delivery-card-price">от 500 ₽</div>
+                </div>
+                <div class="delivery-card fade-in">
+                    <div class="delivery-card-icon"><i class="fas fa-box"></i></div>
+                    <h3>Самовывоз</h3>
+                    <p>Забирайте заказ лично — обсудим удобное время и место.</p>
+                    <div class="delivery-card-price">Бесплатно</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section class="contact section" id="contact">
+        <div class="container">
+            <div class="contact-inner">
+                <div class="contact-info fade-in-left">
+                    <span class="subtitle">Свяжитесь с нами</span>
+                    <h2>Готовы обсудить ваш заказ?</h2>
+                    <p>Мы всегда на связи и готовы ответить на все ваши вопросы. Выберите удобный способ связи.</p>
+                    <div class="contact-list">
+                        <div class="contact-item">
+                            <div class="contact-item-icon"><i class="fas fa-phone"></i></div>
+                            <div class="contact-item-content">
+                                <h4>Телефон</h4>
+                                <a href="tel:+79196095171">+7 (919) 609-51-71</a>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-item-icon"><i class="fas fa-map-marker-alt"></i></div>
+                            <div class="contact-item-content">
+                                <h4>Город</h4>
+                                <p>Кушнаренково / Уфа</p>
+                            </div>
+                        </div>
+                        <div class="contact-item">
+                            <div class="contact-item-icon"><i class="fas fa-clock"></i></div>
+                            <div class="contact-item-content">
+                                <h4>Режим работы</h4>
+                                <p>Ежедневно: 9:00 - 21:00</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="contact-socials">
+                        <a href="#" class="social-link" aria-label="ВКонтакте"><i class="fab fa-vk"></i></a>
+                        <a href="#" class="social-link" aria-label="Telegram"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-link" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="social-link" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="contact-form-wrapper fade-in-right">
+                    <h3>Оставить заявку</h3>
+                    <p>Заполните форму и мы свяжемся с вами в течение 15 минут</p>
+                    <form id="contactForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label class="form-label" for="contactName">Ваше имя <span>*</span></label>
+                                <input type="text" id="contactName" class="form-input" placeholder="Введите имя" required>
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label" for="contactPhone">Телефон <span>*</span></label>
+                                <input type="tel" id="contactPhone" class="form-input" placeholder="+7 (___) ___-__-__" required>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="contactEvent">Тип мероприятия</label>
+                            <select id="contactEvent" class="form-select">
+                                <option value="">Выберите тип</option>
+                                <option value="wedding">Свадьба</option>
+                                <option value="birthday">День рождения</option>
+                                <option value="kids">Детский праздник</option>
+                                <option value="corporate">Корпоратив</option>
+                                <option value="other">Другое</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="contactDate">Дата мероприятия</label>
+                            <input type="date" id="contactDate" class="form-input">
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label" for="contactMessage">Ваши пожелания</label>
+                            <textarea id="contactMessage" class="form-textarea" placeholder="Опишите ваши пожелания к торту..."></textarea>
+                        </div>
+                        <div class="form-checkbox">
+                            <input type="checkbox" id="contactAgree" required>
+                            <label for="contactAgree">Я согласен с обработкой персональных данных</label>
+                        </div>
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> Отправить заявку
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-top">
+                <div class="footer-brand">
+                    <a href="#" class="logo">
+                        <div class="logo-icon"><i class="fas fa-birthday-cake"></i></div>
+                        <div class="logo-text">
+                            <span>Bon Safi</span>
+                            <span>Кушнаренково • Уфа</span>
+                        </div>
+                    </a>
+                    <p>Авторские торты и десерты ручной работы для самых важных моментов вашей жизни.</p>
+                    <div class="contact-socials">
+                        <a href="#" class="social-link"><i class="fab fa-vk"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-telegram"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-whatsapp"></i></a>
+                        <a href="#" class="social-link"><i class="fab fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="footer-column">
+                    <h4>Навигация</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Главная</a></li>
+                        <li><a href="#about">О нас</a></li>
+                        <li><a href="#catalog">Каталог</a></li>
+                        <li><a href="#calculator">Калькулятор</a></li>
+                        <li><a href="#gallery">Галерея</a></li>
+                        <li><a href="#contact">Контакты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Категории</h4>
+                    <ul class="footer-links">
+                        <li><a href="#catalog">Свадебные торты</a></li>
+                        <li><a href="#catalog">Детские торты</a></li>
+                        <li><a href="#catalog">На день рождения</a></li>
+                        <li><a href="#catalog">Капкейки</a></li>
+                        <li><a href="#catalog">Десерты</a></li>
+                    </ul>
+                </div>
+                <div class="footer-column">
+                    <h4>Режим работы</h4>
+                    <div class="footer-schedule">
+                        <div class="footer-schedule-item"><span>Пн - Пт</span><span>9:00 - 21:00</span></div>
+                        <div class="footer-schedule-item"><span>Суббота</span><span>9:00 - 21:00</span></div>
+                        <div class="footer-schedule-item"><span>Воскресенье</span><span>10:00 - 20:00</span></div>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 Bon Safi. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <button class="scroll-top" id="scrollTop" aria-label="Наверх"><i class="fas fa-arrow-up"></i></button>
+
+    <!-- Cart Sidebar -->
+    <aside class="cart-sidebar" id="cartSidebar">
+        <div class="cart-header">
+            <h3>Ваша корзина</h3>
+            <button class="cart-close" id="cartClose"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="cart-items" id="cartItems">
+            <div class="cart-empty" id="cartEmpty">
+                <i class="fas fa-shopping-bag"></i>
+                <p>Ваша корзина пуста</p>
+            </div>
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Итого:</span>
+                <span class="cart-total-value" id="cartTotal">0 ₽</span>
+            </div>
+            <button class="btn btn-primary" id="checkoutBtn">
+                <i class="fas fa-credit-card"></i> Оформить заказ
+            </button>
+        </div>
+    </aside>
+
+    <!-- Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose"><i class="fas fa-times"></i></button>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script>
+        /* ============ PRODUCTS DATA ============ */
+        const productsData = [
+            {
+                id: 1, title: 'Свадебный "Белое облако"', category: 'wedding', categoryLabel: 'Свадебный торт',
+                description: 'Трёхъярусный торт с нежным кремом и живыми цветами.',
+                price: 6500, weight: '3 кг', badge: 'hit',
+                image: 'https://images.unsplash.com/photo-1535141192574-5d4897c12636?w=600&q=80',
+                details: ['Вес: 3 кг (на 12-15 гостей)', 'Начинка: ванильный бисквит с ягодным конфи', 'Крем: сливочный чиз', 'Декор: живые цветы', 'Срок: 2-3 дня']
+            },
+            {
+                id: 2, title: 'Детский "Единорог"', category: 'kids', categoryLabel: 'Детский торт',
+                description: 'Яркий торт с фигуркой единорога из мастики.',
+                price: 3200, weight: '2 кг', badge: 'new',
+                image: 'https://images.unsplash.com/photo-1621303837172-4174c226634a?w=600&q=80',
+                details: ['Вес: 2 кг (на 8-10 гостей)', 'Начинка: шоколадный бисквит с карамелью', 'Декор: фигурка из мастики', 'Срок: 2 дня']
+            },
+            {
+                id: 3, title: 'Красный бархат', category: 'birthday', categoryLabel: 'На день рождения',
+                description: 'Классический красный бархат с нежным крем-чизом.',
+                price: 2800, weight: '2 кг', badge: '',
+                image: 'https://images.unsplash.com/photo-1606890737304-57a1ca8a5b62?w=600&q=80',
+                details: ['Вес: 2 кг (на 8-10 гостей)', 'Крем: крем-чиз на масле', 'Декор: свежие ягоды', 'Срок: 1 день']
+            },
+            {
+                id: 4, title: 'Капкейки "Ассорти"', category: 'cupcakes', categoryLabel: 'Капкейки',
+                description: 'Набор из 12 капкейков с разными вкусами.',
+                price: 1800, weight: '1.2 кг', badge: 'hit',
+                image: 'https://images.unsplash.com/photo-1557925923-cd4648e211a0?w=600&q=80',
+                details: ['Количество: 12 штук', 'Вкусы: ваниль, шоколад, карамель, ягоды', 'Крем: сливочный крем-чиз', 'Срок: 1 день']
+            },
+            {
+                id: 5, title: 'Медовик классический', category: 'birthday', categoryLabel: 'На день рождения',
+                description: 'Традиционный медовик с нежным сметанным кремом.',
+                price: 1800, weight: '1.5 кг', badge: '',
+                image: 'https://images.unsplash.com/photo-1586788680434-30d324b2d46f?w=600&q=80',
+                details: ['Вес: 1.5 кг (на 6-8 гостей)', 'Крем: сметанный', 'Нужно время для пропитки', 'Срок: 1 день']
+            },
+            {
+                id: 6, title: 'Муссовый "Зеркало"', category: 'desserts', categoryLabel: 'Десерт',
+                description: 'Изысканный муссовый торт с зеркальной глазурью.',
+                price: 3500, weight: '1.5 кг', badge: 'new',
+                image: 'https://images.unsplash.com/photo-1562440499-64c9a111f713?w=600&q=80',
+                details: ['Три слоя разных текстур', 'Зеркальная глазурь', 'Вкус: манго-маракуйя или шоколад-карамель', 'Срок: 2 дня']
+            },
+            {
+                id: 7, title: 'Свадебный "Золотая классика"', category: 'wedding', categoryLabel: 'Свадебный торт',
+                description: 'Элегантный двухъярусный торт с золотым декором.',
+                price: 5200, weight: '2.5 кг', badge: '',
+                image: 'https://images.unsplash.com/photo-1535254973040-607b474cb50d?w=600&q=80',
+                details: ['Вес: 2.5 кг (на 10-12 гостей)', 'Крем: сливочный', 'Декор: золотая пыль, атласные ленты', 'Срок: 2-3 дня']
+            },
+            {
+                id: 8, title: 'Наполеон домашний', category: 'birthday', categoryLabel: 'На день рождения',
+                description: 'Хрустящие коржи с нежным заварным кремом.',
+                price: 2200, weight: '1.8 кг', badge: 'hit',
+                image: 'https://images.unsplash.com/photo-1464349095431-e9a21285b5f3?w=600&q=80',
+                details: ['Вес: 1.8 кг (на 8-10 гостей)', 'Коржи: слоёное тесто', 'Крем: заварной', 'Срок: 1 день']
+            },
+            {
+                id: 9, title: 'Макаронс ассорти', category: 'desserts', categoryLabel: 'Десерт',
+                description: 'Набор из 20 французских макаронс с разными вкусами.',
+                price: 1500, weight: '0.4 кг', badge: 'new',
+                image: 'https://images.unsplash.com/photo-1587668178277-295251f900ce?w=600&q=80',
+                details: ['Количество: 20 штук', 'Вкусы: ваниль, шоколад, фисташка, малина, манго', 'Подарочная упаковка', 'Срок: 1 день']
+            },
+            {
+                id: 10, title: 'Чизкейк Нью-Йорк', category: 'desserts', categoryLabel: 'Десерт',
+                description: 'Классический чизкейк с нежной текстурой.',
+                price: 2400, weight: '1.2 кг', badge: '',
+                image: 'https://images.unsplash.com/photo-1565958011703-44f9829ba187?w=600&q=80',
+                details: ['Вес: 1.2 кг (на 6-8 гостей)', 'Основа: песочное печенье', 'Подача: с ягодным соусом', 'Срок: 1 день']
+            },
+            {
+                id: 11, title: 'Капкейки "Свадебные"', category: 'cupcakes', categoryLabel: 'Капкейки',
+                description: 'Элегантные капкейки для свадьбы. Набор 24 штуки.',
+                price: 3600, weight: '2.4 кг', badge: '',
+                image: 'https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=600&q=80',
+                details: ['Количество: 24 штуки', 'Вкус: ванильный бисквит', 'Декор: жемчужная посыпка', 'Срок: 2 дня']
+            },
+            {
+                id: 12, title: 'Ягодный торт', category: 'birthday', categoryLabel: 'На день рождения',
+                description: 'Нежный бисквит со свежими ягодами и сливочным кремом.',
+                price: 2600, weight: '1.8 кг', badge: 'new',
+                image: 'https://images.unsplash.com/photo-162289c5eb2e4b1e7b75496b6e1a3d5f?w=600&q=80',
+                details: ['Вес: 1.8 кг (на 8-10 гостей)', 'Свежие сезонные ягоды', 'Крем: сливочный', 'Срок: 1 день']
+            }
+        ];
+
+        /* ============ STATE ============ */
+        const state = {
+            cart: [],
+            currentFilter: 'all',
+            productsShown: 8,
+            isSubmitting: false,
+            calculator: {
+                weight: 1.5, weightPrice: 1800,
+                flavor: 'Медовик классический', flavorPrice: 0,
+                tiers: 1, tiersPrice: 0,
+                decor: 'standard', decorPrice: 0,
+                extra: 'none', extraPrice: 0
+            },
+            reviews: { current: 0, total: 4 }
+        };
+
+        /* ============ DOM ============ */
+        const elements = {
+            preloader: document.getElementById('preloader'),
+            header: document.getElementById('header'),
+            burger: document.getElementById('burger'),
+            nav: document.getElementById('nav'),
+            cartBtn: document.getElementById('cartBtn'),
+            cartCount: document.getElementById('cartCount'),
+            cartSidebar: document.getElementById('cartSidebar'),
+            cartClose: document.getElementById('cartClose'),
+            cartItems: document.getElementById('cartItems'),
+            cartTotal: document.getElementById('cartTotal'),
+            checkoutBtn: document.getElementById('checkoutBtn'),
+            catalogGrid: document.getElementById('catalogGrid'),
+            showMoreBtn: document.getElementById('showMoreBtn'),
+            scrollTop: document.getElementById('scrollTop'),
+            productModal: document.getElementById('productModal'),
+            modalClose: document.getElementById('modalClose'),
+            modalBody: document.getElementById('modalBody'),
+            toastContainer: document.getElementById('toastContainer'),
+            contactForm: document.getElementById('contactForm'),
+            reviewsSlides: document.getElementById('reviewsSlides'),
+            prevReview: document.getElementById('prevReview'),
+            nextReview: document.getElementById('nextReview'),
+            reviewsDots: document.getElementById('reviewsDots'),
+            weightSelector: document.getElementById('weightSelector'),
+            flavorSelector: document.getElementById('flavorSelector'),
+            tiersSelect: document.getElementById('tiersSelect'),
+            decorSelect: document.getElementById('decorSelect'),
+            extraSelect: document.getElementById('extraSelect'),
+            resultWeight: document.getElementById('resultWeight'),
+            resultFlavor: document.getElementById('resultFlavor'),
+            resultTiers: document.getElementById('resultTiers'),
+            resultDecor: document.getElementById('resultDecor'),
+            resultExtra: document.getElementById('resultExtra'),
+            resultTotal: document.getElementById('resultTotal'),
+            orderFromCalcBtn: document.getElementById('orderFromCalcBtn')
+        };
+
+        /* ============ UTILS ============ */
+        const debounce = (fn, delay = 100) => {
+            let timeout;
+            return (...args) => { clearTimeout(timeout); timeout = setTimeout(() => fn(...args), delay); };
+        };
+
+        /* ============ PRELOADER ============ */
+        window.addEventListener('load', () => {
+            setTimeout(() => elements.preloader.classList.add('hidden'), 800);
+        });
+
+        /* ============ HEADER SCROLL ============ */
+        window.addEventListener('scroll', () => {
+            const y = window.scrollY;
+            elements.header.classList.toggle('scrolled', y > 50);
+            elements.scrollTop.classList.toggle('visible', y > 300);
+        });
+
+        /* ============ MOBILE MENU ============ */
+        elements.burger.addEventListener('click', () => {
+            elements.burger.classList.toggle('active');
+            elements.nav.classList.toggle('active');
+            document.body.style.overflow = elements.nav.classList.contains('active') ? 'hidden' : '';
+        });
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                elements.burger.classList.remove('active');
+                elements.nav.classList.remove('active');
+                document.body.style.overflow = '';
+            });
+        });
+
+        /* ============ SCROLL TOP ============ */
+        elements.scrollTop.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        /* ============ ACTIVE NAV ============ */
+        const sections = document.querySelectorAll('section[id]');
+        const navLinks = document.querySelectorAll('.nav-link');
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(s => { if (window.scrollY >= s.offsetTop - 200) current = s.id; });
+            navLinks.forEach(l => {
+                l.classList.toggle('active', l.getAttribute('href') === '#' + current);
+            });
+        });
+
+        /* ============ COUNTER ============ */
+        const animateCounter = (el) => {
+            const target = parseInt(el.dataset.count);
+            const step = target / 125;
+            let current = 0;
+            const update = () => {
+                current += step;
+                if (current < target) {
+                    el.textContent = Math.floor(current) + (target > 100 ? '+' : '');
+                    requestAnimationFrame(update);
+                } else {
+                    el.textContent = target + (target > 100 ? '+' : '');
+                }
+            };
+            update();
+        };
+        const counterObserver = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) { animateCounter(e.target); counterObserver.unobserve(e.target); }
+            });
+        }, { threshold: 0.5 });
+        document.querySelectorAll('.hero-stat-number').forEach(el => counterObserver.observe(el));
+
+        /* ============ FADE IN ============ */
+        const fadeObserver = new IntersectionObserver((entries) => {
+            entries.forEach(e => {
+                if (e.isIntersecting) { e.target.classList.add('visible'); fadeObserver.unobserve(e.target); }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.fade-in, .fade-in-left, .fade-in-right').forEach(el => fadeObserver.observe(el));
+
+        /* ============ CATALOG ============ */
+        const renderProducts = () => {
+            const filtered = state.currentFilter === 'all' ? productsData : productsData.filter(p => p.category === state.currentFilter);
+            const toShow = filtered.slice(0, state.productsShown);
+            elements.catalogGrid.innerHTML = toShow.map(p => `
+                <div class="product-card fade-in visible" data-id="${p.id}">
+                    <div class="product-image">
+                        ${p.badge ? `<span class="product-badge ${p.badge}">${p.badge === 'new' ? 'Новинка' : 'Хит'}</span>` : ''}
+                        <img src="${p.image}" alt="${p.title}" loading="lazy">
+                        <div class="product-actions">
+                            <button class="product-action-btn" data-action="quick-view" data-id="${p.id}" aria-label="Подробнее"><i class="fas fa-eye"></i></button>
+                            <button class="product-action-btn" data-action="add-to-cart" data-id="${p.id}" aria-label="В корзину"><i class="fas fa-shopping-bag"></i></button>
+                        </div>
+                    </div>
+                    <div class="product-info">
+                        <div class="product-category">${p.categoryLabel}</div>
+                        <h3 class="product-title">${p.title}</h3>
+                        <p class="product-description">${p.description}</p>
+                        <div class="product-footer">
+                            <div class="product-price">
+                                <span class="product-price-current">${p.price.toLocaleString('ru-RU')} ₽</span>
+                                <span class="product-price-unit">${p.weight}</span>
+                            </div>
+                            <button class="product-order-btn" data-action="add-to-cart" data-id="${p.id}">В корзину</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            elements.showMoreBtn.style.display = toShow.length >= filtered.length ? 'none' : 'inline-flex';
+        };
+
+        elements.catalogGrid.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-action]');
+            const card = e.target.closest('.product-card');
+            if (btn) {
+                e.stopPropagation();
+                const id = parseInt(btn.dataset.id);
+                if (btn.dataset.action === 'add-to-cart') addToCart(id);
+                if (btn.dataset.action === 'quick-view') openProductModal(id);
+            } else if (card) {
+                openProductModal(parseInt(card.dataset.id));
+            }
+        });
+
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                state.currentFilter = btn.dataset.filter;
+                state.productsShown = 8;
+                renderProducts();
+            });
+        });
+
+        elements.showMoreBtn.addEventListener('click', () => { state.productsShown += 4; renderProducts(); });
+
+        /* ============ MODAL ============ */
+        const openProductModal = (id) => {
+            const p = productsData.find(x => x.id === id);
+            if (!p) return;
+            elements.modalBody.innerHTML = `
+                <div style="text-align:center; margin-bottom:24px;">
+                    <img src="${p.image}" alt="${p.title}" style="width:100%; max-width:400px; aspect-ratio:1; object-fit:cover; border-radius:16px; margin:0 auto;">
+                </div>
+                <div style="text-align:center; margin-bottom:16px;">
+                    <span style="font-size:0.8rem; color:var(--color-primary); text-transform:uppercase; letter-spacing:1px; font-weight:600;">${p.categoryLabel}</span>
+                </div>
+                <h3 style="text-align:center; font-size:1.75rem; margin-bottom:16px;">${p.title}</h3>
+                <p style="text-align:center; color:var(--color-text-light); margin-bottom:24px;">${p.description}</p>
+                <div style="background:var(--color-bg); padding:20px; border-radius:12px; margin-bottom:24px;">
+                    <h4 style="font-size:1rem; margin-bottom:12px;">Состав и детали:</h4>
+                    <ul style="list-style:none;">
+                        ${p.details.map(d => `<li style="padding:6px 0; display:flex; align-items:center; gap:8px;"><i class="fas fa-check" style="color:var(--color-primary);"></i> ${d}</li>`).join('')}
+                    </ul>
+                </div>
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:24px; padding:16px; background:var(--color-secondary); border-radius:12px;">
+                    <div>
+                        <div style="font-size:0.85rem; color:var(--color-text-light);">Цена:</div>
+                        <div style="font-family:var(--font-heading); font-size:2rem; font-weight:700; color:var(--color-primary);">${p.price.toLocaleString('ru-RU')} ₽</div>
+                    </div>
+                    <div style="text-align:right;">
+                        <div style="font-size:0.85rem; color:var(--color-text-light);">Вес:</div>
+                        <div style="font-size:1.25rem; font-weight:600;">${p.weight}</div>
+                    </div>
+                </div>
+                <button class="btn btn-primary" id="modalAddBtn" style="width:100%;">
+                    <i class="fas fa-shopping-bag"></i> Добавить в корзину
+                </button>
+            `;
+            document.getElementById('modalAddBtn').addEventListener('click', () => { addToCart(p.id); closeModal(); });
+            elements.productModal.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        };
+        const closeModal = () => {
+            elements.productModal.classList.remove('active');
+            document.body.style.overflow = '';
+        };
+        elements.modalClose.addEventListener('click', closeModal);
+        elements.productModal.addEventListener('click', (e) => { if (e.target === elements.productModal) closeModal(); });
+
+        /* ============ CART ============ */
+        const addToCart = (id) => {
+            const p = productsData.find(x => x.id === id);
+            if (!p) return;
+            const existing = state.cart.find(i => i.id === id);
+            if (existing) existing.quantity++;
+            else state.cart.push({ ...p, quantity: 1 });
+            updateCartUI();
+            showToast('success', 'Добавлено в корзину', `${p.title} добавлен в корзину`);
+        };
+        const removeFromCart = (id) => { state.cart = state.cart.filter(i => i.id !== id); updateCartUI(); };
+        const updateQuantity = (id, delta) => {
+            const item = state.cart.find(i => i.id === id);
+            if (!item) return;
+            item.quantity += delta;
+            if (item.quantity <= 0) removeFromCart(id);
+            else updateCartUI();
+        };
+        const updateCartUI = () => {
+            const totalItems = state.cart.reduce((s, i) => s + i.quantity, 0);
+            const totalPrice = state.cart.reduce((s, i) => s + i.price * i.quantity, 0);
+            elements.cartCount.textContent = totalItems;
+            elements.cartCount.classList.toggle('hidden', totalItems === 0);
+            elements.cartTotal.textContent = totalPrice.toLocaleString('ru-RU') + ' ₽';
+            if (state.cart.length === 0) {
+                elements.cartItems.innerHTML = `<div class="cart-empty"><i class="fas fa-shopping-bag"></i><p>Ваша корзина пуста</p></div>`;
+            } else {
+                elements.cartItems.innerHTML = state.cart.map(i => `
+                    <div class="cart-item">
+                        <div class="cart-item-image"><img src="${i.image}" alt="${i.title}"></div>
+                        <div class="cart-item-info">
+                            <div class="cart-item-title">${i.title}</div>
+                            <div class="cart-item-price">${i.price.toLocaleString('ru-RU')} ₽</div>
+                            <div class="cart-item-controls">
+                                <button class="cart-qty-btn" data-cart-action="decrease" data-cart-id="${i.id}"><i class="fas fa-minus"></i></button>
+                                <span class="cart-qty">${i.quantity}</span>
+                                <button class="cart-qty-btn" data-cart-action="increase" data-cart-id="${i.id}"><i class="fas fa-plus"></i></button>
+                                <button class="cart-item-remove" data-cart-action="remove" data-cart-id="${i.id}"><i class="fas fa-trash"></i></button>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        };
+        elements.cartItems.addEventListener('click', (e) => {
+            const btn = e.target.closest('[data-cart-action]');
+            if (!btn) return;
+            const id = parseInt(btn.dataset.cartId);
+            if (btn.dataset.cartAction === 'increase') updateQuantity(id, 1);
+            if (btn.dataset.cartAction === 'decrease') updateQuantity(id, -1);
+            if (btn.dataset.cartAction === 'remove') removeFromCart(id);
+        });
+
+        elements.cartBtn.addEventListener('click', () => {
+            elements.cartSidebar.classList.add('active');
+            document.body.style.overflow = 'hidden';
+        });
+        elements.cartClose.addEventListener('click', () => {
+            elements.cartSidebar.classList.remove('active');
+            document.body.style.overflow = '';
+        });
+        elements.checkoutBtn.addEventListener('click', () => {
+            if (state.cart.length === 0) { showToast('error', 'Корзина пуста', 'Добавьте товары'); return; }
+            elements.cartSidebar.classList.remove('active');
+            document.body.style.overflow = '';
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+        });
+
+        /* ============ CALCULATOR ============ */
+        const updateCalculator = debounce(() => {
+            const total = state.calculator.weightPrice + state.calculator.flavorPrice + state.calculator.tiersPrice + state.calculator.decorPrice + state.calculator.extraPrice;
+            elements.resultWeight.textContent = state.calculator.weight + ' кг';
+            elements.resultFlavor.textContent = state.calculator.flavor;
+            elements.resultTiers.textContent = state.calculator.tiers + (state.calculator.tiers === 1 ? ' ярус' : ' яруса');
+            const decorLabels = { standard: 'Стандартный', flowers: 'Живые цветы', figures: 'Фигурки из мастики', premium: 'Премиум декор' };
+            elements.resultDecor.textContent = decorLabels[state.calculator.decor];
+            const extraLabels = { none: 'Без дополнений', inscription: 'Надпись', photo: 'Фото-печать', both: 'Надпись + фото' };
+            elements.resultExtra.textContent = extraLabels[state.calculator.extra];
+            elements.resultTotal.textContent = total.toLocaleString('ru-RU');
+        }, 50);
+
+        elements.weightSelector.querySelectorAll('.weight-option').forEach(o => {
+            o.addEventListener('click', () => {
+                elements.weightSelector.querySelectorAll('.weight-option').forEach(x => x.classList.remove('selected'));
+                o.classList.add('selected');
+                state.calculator.weight = parseFloat(o.dataset.weight);
+                state.calculator.weightPrice = parseInt(o.dataset.price);
+                updateCalculator();
+            });
+        });
+        elements.flavorSelector.querySelectorAll('.flavor-option').forEach(o => {
+            o.addEventListener('click', () => {
+                elements.flavorSelector.querySelectorAll('.flavor-option').forEach(x => x.classList.remove('selected'));
+                o.classList.add('selected');
+                state.calculator.flavor = o.dataset.flavor;
+                state.calculator.flavorPrice = parseInt(o.dataset.price);
+                updateCalculator();
+            });
+        });
+        [elements.tiersSelect, elements.decorSelect, elements.extraSelect].forEach(sel => {
+            sel.addEventListener('change', () => {
+                const key = sel === elements.tiersSelect ? 'tiers' : sel === elements.decorSelect ? 'decor' : 'extra';
+                const priceKey = key + 'Price';
+                const opt = sel.options[sel.selectedIndex];
+                state.calculator[key] = sel === elements.tiersSelect ? parseInt(opt.value) : opt.value;
+                state.calculator[priceKey] = parseInt(opt.dataset.price);
+                updateCalculator();
+            });
+        });
+        elements.orderFromCalcBtn.addEventListener('click', () => {
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+            const total = state.calculator.weightPrice + state.calculator.flavorPrice + state.calculator.tiersPrice + state.calculator.decorPrice + state.calculator.extraPrice;
+            document.getElementById('contactMessage').value = `Здравствуйте! Хочу заказать торт:\nВес: ${state.calculator.weight} кг\nНачинка: ${state.calculator.flavor}\nЯрусы: ${state.calculator.tiers}\nИтого: ${total.toLocaleString('ru-RU')} ₽`;
+        });
+
+        /* ============ REVIEWS SLIDER ============ */
+        let reviewInterval = null;
+        const initReviewsSlider = () => {
+            for (let i = 0; i < state.reviews.total; i++) {
+                const dot = document.createElement('div');
+                dot.className = 'review-dot' + (i === 0 ? ' active' : '');
+                dot.addEventListener('click', () => goToReview(i));
+                elements.reviewsDots.appendChild(dot);
+            }
+            startAutoplay();
+        };
+        const goToReview = (i) => {
+            state.reviews.current = i;
+            elements.reviewsSlides.style.transform = `translateX(-${i * 100}%)`;
+            document.querySelectorAll('.review-dot').forEach((d, idx) => d.classList.toggle('active', idx === i));
+        };
+        const startAutoplay = () => {
+            clearInterval(reviewInterval);
+            reviewInterval = setInterval(() => {
+                goToReview(state.reviews.current === state.reviews.total - 1 ? 0 : state.reviews.current + 1);
+            }, 6000);
+        };
+        elements.prevReview.addEventListener('click', () => goToReview(state.reviews.current === 0 ? state.reviews.total - 1 : state.reviews.current - 1));
+        elements.nextReview.addEventListener('click', () => goToReview(state.reviews.current === state.reviews.total - 1 ? 0 : state.reviews.current + 1));
+        const rc = elements.reviewsSlides.parentElement;
+        rc.addEventListener('mouseenter', () => clearInterval(reviewInterval));
+        rc.addEventListener('mouseleave', startAutoplay);
+
+        /* ============ FORM ============ */
+        elements.contactForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            if (state.isSubmitting) return;
+            const name = document.getElementById('contactName').value.trim();
+            const phone = document.getElementById('contactPhone').value.trim();
+            const agree = document.getElementById('contactAgree').checked;
+            if (!name || !phone) { showToast('error', 'Заполните поля', 'Имя и телефон обязательны'); return; }
+            if (!agree) { showToast('error', 'Согласие обязательно', 'Подтвердите согласие'); return; }
+            state.isSubmitting = true;
+            const btn = elements.contactForm.querySelector('button[type="submit"]');
+            const orig = btn.innerHTML;
+            btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Отправка...';
+            btn.disabled = true;
+            setTimeout(() => {
+                showToast('success', 'Заявка отправлена!', `Спасибо, ${name}! Мы свяжемся с вами в течение 15 минут`);
+                elements.contactForm.reset();
+                btn.innerHTML = orig;
+                btn.disabled = false;
+                state.isSubmitting = false;
+            }, 1200);
+        });
+
+        /* ============ PHONE MASK ============ */
+        document.getElementById('contactPhone').addEventListener('input', (e) => {
+            let v = e.target.value.replace(/\D/g, '');
+            if (v.startsWith('8')) v = '7' + v.slice(1);
+            if (!v.startsWith('7')) v = '7' + v;
+            v = v.slice(0, 11);
+            let f = '+7';
+            if (v.length > 1) f += ' (' + v.slice(1, 4);
+            if (v.length >= 4) f += ') ' + v.slice(4, 7);
+            if (v.length >= 7) f += '-' + v.slice(7, 9);
+            if (v.length >= 9) f += '-' + v.slice(9, 11);
+            e.target.value = f;
+        });
+
+        /* ============ DATE MIN ============ */
+        document.getElementById('contactDate').setAttribute('min', new Date().toISOString().split('T')[0]);
+
+        /* ============ TOAST ============ */
+        const showToast = (type, title, message) => {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            const icons = { success: 'fa-check', error: 'fa-times', info: 'fa-info' };
+            toast.innerHTML = `
+                <div class="toast-icon"><i class="fas ${icons[type]}"></i></div>
+                <div class="toast-content">
+                    <div class="toast-title">${title}</div>
+                    <div class="toast-message">${message}</div>
+                </div>
+            `;
+            elements.toastContainer.appendChild(toast);
+            setTimeout(() => {
+                toast.style.animation = 'slideInRight 0.3s ease reverse';
+                setTimeout(() => toast.remove(), 300);
+            }, 4000);
+        };
+
+        /* ============ SMOOTH SCROLL ============ */
+        document.querySelectorAll('a[href^="#"]').forEach(a => {
+            a.addEventListener('click', function (e) {
+                const id = this.getAttribute('href');
+                if (id.length < 2) return;
+                const t = document.querySelector(id);
+                if (t) { e.preventDefault(); window.scrollTo({ top: t.offsetTop - 80, behavior: 'smooth' }); }
+            });
+        });
+
+        /* ============ ESC ============ */
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (elements.productModal.classList.contains('active')) closeModal();
+                else if (elements.cartSidebar.classList.contains('active')) { elements.cartSidebar.classList.remove('active'); document.body.style.overflow = ''; }
+                else if (elements.nav.classList.contains('active')) { elements.burger.classList.remove('active'); elements.nav.classList.remove('active'); document.body.style.overflow = ''; }
+            }
+        });
+
+        /* ============ INIT ============ */
+        renderProducts();
+        initReviewsSlider();
+        updateCalculator();
+        updateCartUI();
+
+        console.log('%c🎂 Bon Safi — Кушнаренково', 'font-size:20px; color:#d4a574; font-weight:bold;');
+    </script>
+</body>
+</html>
